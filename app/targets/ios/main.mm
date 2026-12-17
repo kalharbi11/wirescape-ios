@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Trial shell: Studio in a WKWebView over the native engine.
-// Environment (simulator and USB launches only): WS_NULL_AUDIO=1, WS_BENCH=1, WS_EVAL=<js to run after load>.
+// Environment (simulator and USB launches only): WS_NULL_AUDIO=1, WS_BENCH=1, WS_EVAL=<js to run after load>,
+// WS_TRIAL=1 (a virtual MIDI keyboard that plays, and a status line every 5 s).
 #include "engine_host.h"
+#include <chrono>
 #include <iostream>
+#include <mach/mach_time.h>
+#import <CoreMIDI/CoreMIDI.h>
 #import <UIKit/UIKit.h>
 #import <WebKit/WebKit.h>
 static NSString *const kBridge = @R"JS(
@@ -62,6 +66,9 @@ static NSString *const kBridge = @R"JS(
 @end
 @implementation StudioController {
     WKWebView *_web;
+    std::string _status, _telemetry;
+    MIDIEndpointRef _keys;
+    int _beat;
     std::unique_ptr<wirescape::ios::EngineHost> _engine;
     uint64_t _messages, _bytes;
 }
@@ -101,15 +108,47 @@ static NSString *const kBridge = @R"JS(
             if (!me) return;
             me->_messages++;
             me->_bytes += size;
+            if (json.find("\"type\":\"status\"") != std::string::npos) me->_status = json;
+            if (json.find("\"type\":\"telemetry\"") != std::string::npos) me->_telemetry = json;
             if (first) std::cerr << "engine hello bytes=" << size << std::endl;
             [me->_web evaluateJavaScript:call completionHandler:nil];
         });
     });
 }
+// Trial only: another "app's" keyboard, stamped with the host clock like a real one.
+- (void)startTrial {
+    MIDIClientRef client = 0;
+    const OSStatus made = MIDIClientCreate(CFSTR("Trial"), nullptr, nullptr, &client);
+    const OSStatus source = MIDISourceCreate(client, CFSTR("Trial Keys"), &_keys);
+    const auto steady = std::chrono::steady_clock::now().time_since_epoch();
+    mach_timebase_info_data_t base;
+    mach_timebase_info(&base);
+    std::cerr << "trial midi client=" << made << " source=" << source << " steady_minus_mach_ms="
+              << double(std::chrono::duration_cast<std::chrono::nanoseconds>(steady).count()) / 1e6 -
+                     double(mach_absolute_time()) * base.numer / base.denom / 1e6
+              << std::endl;
+    [NSTimer scheduledTimerWithTimeInterval:0.25 repeats:YES block:^(NSTimer *) {
+        static const Byte notes[] = {48, 60, 55, 67};
+        const Byte note = notes[(self->_beat / 2) % 4];
+        const Byte bytes[3] = {Byte(self->_beat % 2 ? 0x80 : 0x90), note, 100};
+        self->_beat++;
+        MIDIPacketList list;
+        MIDIPacket *packet = MIDIPacketListInit(&list);
+        MIDIPacketListAdd(&list, sizeof(list), packet, mach_absolute_time(), 3, bytes);
+        MIDIReceived(self->_keys, &list);
+    }];
+    [NSTimer scheduledTimerWithTimeInterval:5 repeats:YES block:^(NSTimer *) {
+        std::cerr << "status " << self->_status.substr(0, 900) << std::endl
+                  << "telemetry " << self->_telemetry.substr(0, 500) << std::endl;
+    }];
+}
 - (void)userContentController:(WKUserContentController *)c didReceiveScriptMessage:(WKScriptMessage *)message {
     NSString *kind = message.body[@"kind"], *body = message.body[@"body"];
     if ([kind isEqual:@"ready"]) {
-        if (!_engine) [self startEngine];
+        if (!_engine) {
+            [self startEngine];
+            if (getenv("WS_TRIAL")) [self startTrial];
+        }
     } else if ([kind isEqual:@"send"] && _engine) _engine->send(body.UTF8String);
     else if ([kind isEqual:@"log"]) std::cerr << "studio " << body.UTF8String << std::endl;
 }

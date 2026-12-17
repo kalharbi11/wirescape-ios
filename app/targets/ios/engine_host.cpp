@@ -112,6 +112,19 @@ int bench(const std::vector<std::string> &patches, double seconds, unsigned bloc
             std::cerr << "bench " << name << " load-failed " << error << std::endl;
             continue;
         }
+        // Hold four notes on every node that takes them, so the voices work.
+        int held = 0;
+        for (uint32_t node = 1; node <= 64; ++node)
+            for (float key : {48.f, 55.f, 60.f, 64.f}) {
+                ws2_event note{};
+                note.struct_size = sizeof(note);
+                note.type = WS2_NOTE_ON;
+                note.source_id = 1;
+                note.note_id = uint32_t(key);
+                note.value = key;
+                held += app_engine_enqueue(engine.get(), node, note, 0, app_engine_generation(engine.get()), nullptr) ==
+                        WS2_OK;
+            }
         std::vector<float> left(block), right(block);
         float *rows[2] = {left.data(), right.data()};
         const size_t blocks = size_t(seconds * 48000 / block);
@@ -131,7 +144,7 @@ int bench(const std::vector<std::string> &patches, double seconds, unsigned bloc
         double sum = 0;
         for (double p : percent) sum += p;
         std::sort(percent.begin(), percent.end());
-        std::cerr << "bench " << name << " block=" << block << " mean=" << sum / double(percent.size())
+        std::cerr << "bench " << name << " notes=" << held << " block=" << block << " mean=" << sum / double(percent.size())
                   << "% p99=" << percent[percent.size() * 99 / 100] << "% max=" << percent.back()
                   << "% peak=" << peak << std::endl;
     }

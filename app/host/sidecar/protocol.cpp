@@ -31,7 +31,7 @@ void request_shutdown(int) noexcept {
 void install_shutdown_signals() {
     struct sigaction action {};
     action.sa_handler = request_shutdown;
-    if (::sigemptyset(&action.sa_mask) != 0 ||
+    if (sigemptyset(&action.sa_mask) != 0 ||
         ::sigaction(SIGTERM, &action, nullptr) != 0 ||
         ::sigaction(SIGINT, &action, nullptr) != 0)
         throw std::runtime_error("Cannot install shutdown signal handlers");

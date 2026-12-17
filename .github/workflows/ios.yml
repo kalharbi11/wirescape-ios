@@ -1,0 +1,53 @@
+name: iOS
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: xcodebuild -version; cmake --version; xcrun simctl list devices available | head -40
+      - name: Studio
+        working-directory: app/apps/studio
+        run: npm ci && npx vite build
+      - name: Configure
+        run: |
+          for sdk in iphoneos iphonesimulator; do
+            cmake -S app/targets/ios -B build/$sdk -G Xcode -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=$sdk \
+              -DCMAKE_OSX_DEPLOYMENT_TARGET=17.0 -DCMAKE_OSX_ARCHITECTURES=arm64 \
+              -DWS_STUDIO_DIST=$PWD/app/apps/studio/dist
+          done
+      - name: Build for the phone
+        run: |
+          status=0
+          cmake --build build/iphoneos --config Release --target Wirescape -- -quiet -jobs 3 > phone.log 2>&1 || status=$?
+          grep -E "error:|error |Undefined|BUILD" phone.log | sort | uniq -c | head -60 || true
+          exit $status
+      - name: Package an unsigned ipa
+        run: |
+          app=$(find build/iphoneos -name Wirescape.app -type d | head -1)
+          mkdir -p ipa/Payload && cp -R "$app" ipa/Payload/ && (cd ipa && zip -qry ../Wirescape-unsigned.ipa Payload)
+          lipo -info "$app/Wirescape"; du -sh "$app" Wirescape-unsigned.ipa
+      - name: Build for the simulator
+        if: ${{ !cancelled() }}
+        run: |
+          status=0
+          cmake --build build/iphonesimulator --config Release --target Wirescape -- -quiet -jobs 3 > sim.log 2>&1 || status=$?
+          grep -E "error:|error |Undefined|BUILD" sim.log | sort | uniq -c | head -60 || true
+          exit $status
+      - name: Run in the simulator
+        timeout-minutes: 20
+        run: bash ios/simulator-check.sh "$(find build/iphonesimulator -name Wirescape.app -type d | head -1)"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: ios
+          path: |
+            Wirescape-unsigned.ipa
+            *.log
+            shots

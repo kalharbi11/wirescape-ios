@@ -1,0 +1,1398 @@
+{
+  "SPDX-License-Identifier": "GPL-3.0-only",
+  "schema": 1,
+  "commit": "0f6149282a9a8032f0403ea73260432e6972ce72",
+  "date_et": "2026-11-25",
+  "machine": "cortex-m7",
+  "toolchain_version": "arm-none-eabi-g++ (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119",
+  "toolchain_archive_sha256": "62a63b981fe391a9cbad7ef51b17e49aeaa3e7b0d029b36ca1e9c3b2a9b78823",
+  "target_flags": "-mcpu=cortex-m7 -mthumb -mfloat-abi=hard -fno-exceptions -fno-rtti -Os",
+  "fpu_variants": [
+    "fpv5-d16",
+    "fpv5-sp-d16"
+  ],
+  "catalog_modules": 37,
+  "sdk_template_count": 1,
+  "modules": {
+    "modules/adsr/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 5694,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 5766,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_dmul",
+          "__aeabi_f2d"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/blend/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3264,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [
+          "cosf",
+          "sinf"
+        ],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3380,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2uiz",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_dmul",
+          "__aeabi_f2d",
+          "round"
+        ],
+        "float_libm_symbols": [
+          "cosf",
+          "sinf"
+        ],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/chaos_lite/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 6972,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [
+          "cosf",
+          "exp2f",
+          "expf",
+          "sinf"
+        ],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 7056,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_d2uiz",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_dmul",
+          "__aeabi_f2d",
+          "ceil"
+        ],
+        "float_libm_symbols": [
+          "cosf",
+          "exp2f",
+          "expf",
+          "sinf"
+        ],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/chord/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3108,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3132,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/clock/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 4348,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 4674,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2uiz",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpge",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "floor"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/cv_to_notes/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2378,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2410,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/delay/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 10306,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "cos",
+          "exp",
+          "pow",
+          "sin"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [
+          "_ZdaPv",
+          "_ZnajRKSt9nothrow_t"
+        ],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 11324,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_d2iz",
+          "__aeabi_d2uiz",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpge",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmple",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "ceil",
+          "cos",
+          "exp",
+          "pow",
+          "sin"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [
+          "_ZdaPv",
+          "_ZnajRKSt9nothrow_t"
+        ],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/function_envelope/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3352,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "expm1"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3516,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "expm1"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/groove/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 9888,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2lz"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 10074,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2lz",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpge",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "floor"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/host_keyboard/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 9134,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 9162,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/ladder/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3554,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "tan"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 4124,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_d2uiz",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "tan"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/lfo/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2054,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "fmod",
+          "sin"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2214,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpge",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "floor",
+          "fmod",
+          "sin"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/macro_oscillator/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 6128,
+        "data_bytes": 16,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2ulz",
+          "cos",
+          "sin"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 6420,
+        "data_bytes": 16,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_d2uiz",
+          "__aeabi_d2ulz",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "ceil",
+          "cos",
+          "sin"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/midi_cc_to_cv/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2956,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "exp"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3152,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "exp"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/midi_in/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2158,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2186,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/midi_to_cv/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 13098,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 13162,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/mixer/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2832,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3018,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_d2uiz",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/monitor/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3578,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2ulz"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3584,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2ulz",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/noise/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2516,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2656,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_d2uiz",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/notes_to_cv/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 5988,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 6008,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/osc_in/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 8994,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2ulz",
+          "exp"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 9192,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_d2uiz",
+          "__aeabi_d2ulz",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "ceil",
+          "exp"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/osc_out/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2294,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2322,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/output/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 1384,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 1408,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/poly_merge/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 1302,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 1322,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/poly_split/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 1242,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 1298,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/quad_vca/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3540,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "exp",
+          "pow",
+          "tan"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3696,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "exp",
+          "pow",
+          "tan"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/quantizer/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3476,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3520,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_d2iz",
+          "__aeabi_d2uiz",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpge",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmple",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "ceil",
+          "floor"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/resonator/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3742,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [
+          "exp2f",
+          "expf"
+        ],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3798,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_d2uiz",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_f2d",
+          "ceil"
+        ],
+        "float_libm_symbols": [
+          "exp2f",
+          "expf"
+        ],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/reverb/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 6972,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "exp"
+        ],
+        "float_libm_symbols": [
+          "cosf",
+          "sinf"
+        ],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 7356,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_d2uiz",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpge",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "ceil",
+          "exp"
+        ],
+        "float_libm_symbols": [
+          "cosf",
+          "sinf"
+        ],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/scale_offset/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2776,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2974,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_d2uiz",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/slew/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2560,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2784,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpge",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/spectral/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 9750,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "cos",
+          "exp",
+          "log",
+          "sin"
+        ],
+        "float_libm_symbols": [
+          "powf",
+          "sqrtf"
+        ],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 10086,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "cos",
+          "exp",
+          "log",
+          "sin"
+        ],
+        "float_libm_symbols": [
+          "powf",
+          "sqrtf"
+        ],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/vca/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2442,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2470,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/vcf/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2350,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "tan"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2678,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "tan"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "modules/vco/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2652,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "pow",
+          "sin"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 2856,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpge",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "pow",
+          "sin"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "sdk/examples/random_source/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3424,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "exp"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3660,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_d2f",
+          "__aeabi_dadd",
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmple",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun",
+          "__aeabi_ddiv",
+          "__aeabi_dmul",
+          "__aeabi_dsub",
+          "__aeabi_f2d",
+          "exp"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "sdk/examples/step_sequencer/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3410,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 3438,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    },
+    "sdk/template/module.cpp": {
+      "fpv5-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 1446,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      },
+      "fpv5-sp-d16": {
+        "compiles": true,
+        "first_error": null,
+        "text_bytes": 1474,
+        "data_bytes": 0,
+        "bss_bytes": 0,
+        "double_or_softfloat_symbols": [
+          "__aeabi_dcmpeq",
+          "__aeabi_dcmpgt",
+          "__aeabi_dcmplt",
+          "__aeabi_dcmpun"
+        ],
+        "float_libm_symbols": [],
+        "heap_symbols": [],
+        "static_guard_symbols": []
+      }
+    }
+  }
+}

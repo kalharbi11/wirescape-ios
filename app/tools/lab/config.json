@@ -1,0 +1,163 @@
+{
+  "repo": "kalharbi11/wirescape-lab",
+  "board_issue": 855,
+  "ledger_issue": 856,
+  "codex_issue": 857,
+  "slots": 8,
+  "surfaces": {"enabled": true, "inbox_issue": 265, "assessment_issue": 1195},
+  "lead": {"enabled": true, "model": "sonnet", "escalation_model": "opus", "min_gap_minutes": 10, "lock_minutes": 90, "queue_refill_minutes": 180, "max_turns": 100, "budget_usd": 10, "max_failed_launches": 2},
+  "owner_answers": {"enabled": true, "close_window_seconds": 120},
+  "snapshot_shadow": {"enabled": false, "every_n_ticks": 6},
+  "merge_check": {"enabled": true},
+  "stuck": {"minutes": 45, "label": true},
+  "health": {"persist_minutes": 20, "idle_minutes": 60, "no_merge_hours": 6, "no_merge_moderate_hours": 12,
+             "shared_red_prs": 2, "shared_red_critical_prs": 3, "loop_runs": 3, "loop_hours": 3,
+             "stale_verdict_minutes": 60, "missed_dispatch_minutes": 20, "review_wait_hours": 4,
+             "owner_wait_moderate_hours": 12, "critical_moderate": 3, "degraded_weak": 3,
+             "red_reads_per_pass": 6, "log_max_bytes": 4000000, "issue": 1381},
+  "urgent": {"max_per_day": 6, "retry_minutes": 15, "max_attempts": 3},
+  "full_review": {"every_minutes": 180, "max_per_day": 8},
+  "workflow_reviewer": {"enabled": true, "model": "haiku", "escalation_model": "sonnet", "max_turns": 40, "budget_usd": 2,
+                        "every_minutes": {"stable": 120, "degraded": 60, "critical": 30, "recovering": 30},
+                        "min_gap_minutes": 20, "max_per_day": 30},
+  "approval_role_marker": true,
+  "reviewer_needs_lead": true,
+  "architect_only_paths": [
+    "tools/lab/config.json", "tools/lab/tick.py", "tools/lab/verdict.py",
+    "tools/lab/architect_apply.py", "tools/lab/publish.py", "tools/lab/block.py"
+  ],
+  "owner_merge_paths": [".github/**", ".claude/**", "docs/roles/**", "AGENTS.md", "CLAUDE.md", "CODEX.md"],
+  "usage_baseline": "2026-11-29T09:06:44Z",
+  "usage_checkpoints": [
+    {"name": "post-879", "t": "2026-11-29T09:06:44Z"},
+    {"name": "plan-0028", "t": "2026-11-30T01:43:00Z"},
+    {"name": "plan-0032", "t": "2026-12-02T05:08:18Z"},
+    {"name": "v3", "t": "2026-12-03T04:52:26Z", "sha": "805f6ab2503afb32c1336ca380d3f18aa3de8c17"}
+  ],
+  "tiers": {
+    "light": {
+      "model": "haiku",
+      "max_turns": 40,
+      "budget_usd": 2
+    },
+    "standard": {
+      "model": "sonnet",
+      "max_turns": 80,
+      "budget_usd": 8
+    },
+    "heavy": {
+      "model": "opus",
+      "max_turns": 120,
+      "budget_usd": 20
+    }
+  },
+  "tier_order": [
+    "light",
+    "standard",
+    "heavy"
+  ],
+  "architect": {
+    "model": "opus",
+    "max_turns": 150,
+    "budget_usd": 25
+  },
+  "probe": {
+    "model": "haiku",
+    "max_turns": 1,
+    "budget_usd": 0.2
+  },
+  "verdict_required_workflow": "Lab CI",
+  "verdict_optional_workflows": [
+    "Golden patch renders (same-runner base/head gate)",
+    "M1 paired stage evidence (nonrequired)",
+    "Studio stock cards (same-job base/head byte gate)",
+    "Agent settings canary"
+  ],
+  "verdict_optional_paths": {
+    "Agent settings canary": [".github/workflows/agent-*.yml", "tools/lab/**"],
+    "Golden patch renders (same-runner base/head gate)": [
+      "native/**", "engine/**", "host/**", "modules/**", "sdk/**", "targets/**", "tests/native/**",
+      "tools/render/**", "tools/capture/**", "bench/golden/**", "bench/patches/coverage/**",
+      "bench/patches/owner/**", "facts/dsp/**", ".github/workflows/golden-renders.yml"
+    ],
+    "M1 paired stage evidence (nonrequired)": [
+      "native/**", "engine/**", "host/**", "modules/**", "sdk/**", "targets/**", "tests/native/**",
+      "tools/render/**", "tools/capture/**", "bench/m1/**", "tools/mb1/**",
+      ".github/workflows/m1-stage-evidence.yml"
+    ],
+    "Studio stock cards (same-job base/head byte gate)": [
+      "apps/studio/**", ".github/workflows/studio-stock-cards.yml"
+    ]
+  },
+  "verdict_settle_seconds": 180,
+  "verdict_stuck_minutes": 90,
+  "control_paths": [
+    ".github/**",
+    "tools/lab/**",
+    "docs/roles/**",
+    "CLAUDE.md",
+    "AGENTS.md",
+    "CODEX.md",
+    ".claude/**",
+    ".mcp.json"
+  ],
+  "never_dispatch_paths": [
+    ".github/**",
+    ".claude/**",
+    ".mcp.json"
+  ],
+  "architect_doc_paths": [
+    "docs/workflow/**",
+    "docs/specs/**",
+    "docs/context/**",
+    "proposals/**",
+    "facts/**"
+  ],
+  "claim_minutes": 120,
+  "claim_grace_minutes": 10,
+  "max_attempts": 2,
+  "max_fix_rounds": 2,
+  "codex_online_minutes": 15,
+  "codex_first_look_minutes": 30,
+  "lead_wait_minutes": 45,
+  "architect_wait_minutes": 45,
+  "architect_batch": 2,
+  "architect_min_gap_minutes": 30,
+  "architect_starved_gap_minutes": 30,
+  "architect_max_runs_per_day": 24,
+  "architect_lock_minutes": 120,
+  "architect_daily_hours": 24,
+  "architect_reseen_hours": 6,
+  "queue_low": 18,
+  "max_jobs_per_day": 0,
+  "merge_method": "squash",
+  "timezone": "America/New_York",
+  "reviewer": {
+    "model": "opus",
+    "max_turns": 100,
+    "budget_usd": 15
+  },
+  "review": {
+    "model": "sonnet",
+    "max_turns": 60,
+    "budget_usd": 5
+  },
+  "review_enabled": true,
+  "review_wait_minutes": 10,
+  "review_min_gap_minutes": 20,
+  "review_batch": 3,
+  "review_max_runs_per_day": 20,
+  "reviewer_wait_minutes": 30,
+  "reviewer_batch": 2,
+  "reviewer_min_gap_minutes": 60,
+  "reviewer_gate_gap_minutes": 20,
+  "reviewer_max_runs_per_day": 6,
+  "weekly_token_cap": 0,
+  "doctor_expect": {
+    "agents_branches": ["main"],
+    "can_approve_pull_request_reviews": true,
+    "fork_pr_approval": "all_external_contributors",
+    "required_checks_strict": false,
+    "required_lab_verdict": false
+  }
+}
